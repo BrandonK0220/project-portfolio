@@ -109,7 +109,7 @@ WHERE warehouse_code = 'MGM' AND sku = 'BX-100';</code></pre>
       <p class="eyebrow">06 · Communicate clearly</p>
       <h2 id="communication-heading">Sample response to the user</h2>
       <blockquote class="callout">I checked receipt R01 for shipping boxes at Montgomery. The original receipt for 160 units is already recorded, and shipment S01 used 60 units, leaving 100 on hand. The retry was blocked to prevent the receipt from being counted twice; the ledger stayed unchanged. The reorder flag is expected because 100 is the configured threshold. Please do not create a replacement reference for this receipt. If your source system still shows it as unposted, share the job ID, timestamp and acknowledgement so we can investigate that status mismatch.</blockquote>
-      <h3>Engineering handoff if the source status remains unresolved</h3>
+      <h3>Sample escalation notes if the source status remains unresolved</h3>
       <p><strong>Attach:</strong> the reference and incoming payload, existing row, exact rejection text, ordered movement evidence, before/after verification, affected job ID and timestamps, and relevant acknowledgement/retry logs. Keep customer-sensitive information out of public examples.</p>
       <p><strong>Request:</strong> investigate acknowledgement and retry handling for an identical already-posted receipt. Confirm how conflicting payloads are held for review. Do not request a database-constraint bypass.</p>
       <p class="note">I’m using this guided exercise to learn about SQL investigation, data reconciliation and clear support documentation. Its examples are a starting point for further hands-on practice and feedback, and do not represent production support experience.</p>

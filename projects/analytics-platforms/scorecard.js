@@ -63,7 +63,7 @@ function renderPlatformScores() {
     name, ratings.reduce((sum, rating, index) => sum + rating * priorities[index], 0),
   ]).sort((a, b) => b[1] - a[1]);
   const leaders = totals.filter((row) => row[1] === totals[0][1]).map(([name]) => name);
-  note.textContent = leaders.length === 1 ? `Top fit: ${leaders[0]}` : `Tied for top fit: ${leaders.join(', ')}`;
+  note.textContent = leaders.length === 1 ? `Highest score in this exercise: ${leaders[0]}` : `Tied for highest score in this exercise: ${leaders.join(', ')}`;
   renderBars(chart, totals.map(([name, score]) => [name, score / total]), (score) => `${score.toFixed(2)} / 5`);
 }
 

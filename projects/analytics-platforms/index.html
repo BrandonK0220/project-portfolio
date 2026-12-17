@@ -18,10 +18,10 @@
     <header class="project-intro">
       <p class="eyebrow">CIS 461 · Advanced Database Systems</p>
       <h1>Analytics Platform Decision Tool</h1>
-      <p class="lead">A learning project based on my coursework comparison of Alteryx, Microsoft Power BI and Tableau. Choose a scenario or change the weights to explore how different team priorities affect the ranking.</p>
+      <p class="lead">A later portfolio exercise based on my college comparison of Alteryx, Microsoft Power BI and Tableau. Choose a scenario or change the weights to explore how priorities affect an illustrative ranking.</p>
     </header>
     <section class="panel" aria-labelledby="score-heading">
-      <h2 id="score-heading">Rank platforms for a team</h2>
+      <h2 id="score-heading">Explore a sample platform comparison</h2>
       <form id="platform-form">
         <div class="controls"><label>Team scenario<select id="scenario">
           <option value="reporting">Microsoft reporting team</option><option value="preparation">Data preparation team</option><option value="visualization">Visual storytelling team</option><option value="custom">Custom weights</option>
@@ -29,12 +29,12 @@
         <div id="platform-weights"></div>
       </form>
       <div class="callout" id="platform-winner" aria-live="polite"></div>
-      <ul class="bars" id="platform-ranking" aria-label="Weighted platform scores"></ul>
+      <ul class="bars" id="platform-ranking" aria-label="Illustrative weighted platform scores"></ul>
     </section>
     <section class="panel method">
       <h2>How the score is calculated</h2>
-      <p>Each platform has a 1–5 fit rating by criterion. The tool multiplies each rating by your weight, adds the weighted ratings, and divides by the total weight. The rubric captures the emphasis of the coursework comparison. A 5 represents strong fit in this comparison, and a 1 represents limited fit.</p>
-      <p>The ratings are judgment calls based on the use cases below. Verify licensing, connectors, governance, accessibility, and performance with a pilot before selecting a tool.</p>
+      <p>Each platform has an illustrative 1–5 rating by criterion. The tool multiplies each rating by your weight, adds the weighted ratings, and divides by the total weight. The rubric explores themes from the coursework comparison. A 5 represents strong fit within this exercise, and a 1 represents limited fit.</p>
+      <p>The ratings are assumptions for a learning exercise, rather than benchmark results or findings from professional use. A real selection would need current product research and testing against the team’s requirements.</p>
       <div class="table-wrap"><table aria-label="Platform rating rubric"><thead id="platform-columns"></thead><tbody id="platform-scores"></tbody></table></div>
       <div class="source-links"><a href="https://help.alteryx.com/designer/current/en/get-started/get-started-with-alteryx-designer.html">Alteryx Designer docs</a><a href="https://www.microsoft.com/en-us/microsoft-fabric/features/power-bi">Microsoft Power BI</a><a href="https://www.tableau.com/products/tableau">Tableau product overview</a><a href="scorecard.js">View scoring logic</a></div>
     </section>

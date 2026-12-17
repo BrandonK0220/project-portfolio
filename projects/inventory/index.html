@@ -17,10 +17,10 @@
   </header>
   <main id="main" class="wrap project-page">
     <header class="project-intro">
-      <p class="eyebrow">Database Administration · Coursework-based learning project</p>
+      <p class="eyebrow">Database Administration concepts · Portfolio practice</p>
       <h1>Warehouse Inventory Database</h1>
-      <p class="lead">A coursework-based learning project using SQLite to explore how receipts and shipments become stock balances and reorder alerts. The public demo provides a way to study relational database concepts with fictional sample transactions.</p>
-      <div class="source-links"><a href="support-case.html">Read the duplicate receipt support case ↗</a><a href="../../assets/brandon-kidd-resume.pdf">View resume (PDF)</a></div>
+      <p class="lead">A later portfolio practice project applying relational database concepts from my college Database Administration coursework. This SQLite demo uses fictional transactions to explore receipts, shipments, stock balances and reorder alerts.</p>
+      <div class="source-links"><a href="support-case.html">Explore the guided support exercise ↗</a><a href="../../assets/brandon-kidd-resume.pdf">View resume (PDF)</a></div>
     </header>
     <section class="panel">
       <h2>Stock and reorder status</h2>
@@ -42,7 +42,7 @@
     <section class="panel method">
       <h2>Database design</h2>
       <p>Products and warehouses meet in a stocking policy that holds the reorder point for each pair. An append-only movement table stores signed quantity changes. SQL derives on-hand stock from the ledger and marks a reorder when stock reaches or falls below its threshold.</p>
-      <p>Foreign keys reject movement for an unconfigured product and warehouse pair. A trigger rejects shipments that would take stock below zero. A unique movement reference prevents an identical transaction from posting twice.</p>
+      <p>Foreign keys reject movement for an unconfigured product and warehouse pair. A trigger rejects shipments that would take stock below zero. A unique movement reference rejects a second posting with the same reference.</p>
       <p><code>python inventory.py</code> initializes the schema, loads the sample transactions, and prints the reorder report.</p>
       <div class="source-links"><a href="schema.sql">View schema and constraints</a><a href="queries.sql">View reporting query</a><a href="inventory.py">View Python runner</a><a href="test_inventory.py">View regression tests</a><a href="support-case.html">Follow the troubleshooting case</a></div>
     </section>
