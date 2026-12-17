@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analytics Platform Decision Tool | Brandon Kidd</title>
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script src="../../assets/site.js" defer></script>
+  <script src="scorecard.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="brand" href="../../index.html"><span class="monogram" aria-hidden="true">BK</span> Brandon Kidd</a>
+    <nav aria-label="Main navigation"><a href="../../index.html#projects">All projects</a><a data-repo hidden>GitHub ↗</a></nav>
+  </header>
+  <main id="main" class="wrap project-page">
+    <header class="project-intro">
+      <p class="eyebrow">CIS 461 · Advanced Database Systems</p>
+      <h1>Analytics Platform Decision Tool</h1>
+      <p class="lead">An interactive companion to my comparison of Alteryx, Microsoft Power BI, and Tableau. Choose a scenario or change the weights to see how priorities affect the ranking.</p>
+    </header>
+    <section class="panel" aria-labelledby="score-heading">
+      <h2 id="score-heading">Rank platforms for a team</h2>
+      <form id="platform-form">
+        <div class="controls"><label>Team scenario<select id="scenario">
+          <option value="reporting">Microsoft reporting team</option><option value="preparation">Data preparation team</option><option value="visualization">Visual storytelling team</option><option value="custom">Custom weights</option>
+        </select></label></div>
+        <div id="platform-weights"></div>
+      </form>
+      <div class="callout" id="platform-winner" aria-live="polite"></div>
+      <ul class="bars" id="platform-ranking" aria-label="Weighted platform scores"></ul>
+    </section>
+    <section class="panel method">
+      <h2>How the score is calculated</h2>
+      <p>Each platform has a 1–5 fit rating by criterion. The tool multiplies each rating by your weight, adds the weighted ratings, and divides by the total weight. The rubric captures the emphasis of the coursework comparison. A 5 represents strong fit in this comparison, and a 1 represents limited fit.</p>
+      <p>The ratings are judgment calls based on the use cases below. Verify licensing, connectors, governance, accessibility, and performance with a pilot before selecting a tool.</p>
+      <div class="table-wrap"><table aria-label="Platform rating rubric"><thead id="platform-columns"></thead><tbody id="platform-scores"></tbody></table></div>
+      <div class="source-links"><a href="https://help.alteryx.com/designer/current/en/get-started/get-started-with-alteryx-designer.html">Alteryx Designer docs</a><a href="https://www.microsoft.com/en-us/microsoft-fabric/features/power-bi">Microsoft Power BI</a><a href="https://www.tableau.com/products/tableau">Tableau product overview</a><a href="scorecard.js">View scoring logic</a></div>
+    </section>
+    <noscript><p class="panel">Enable JavaScript to use the demo. Project notes and source links are available above.</p></noscript>
+  </main>
+  <footer class="site-footer wrap"><span>Brandon Kidd</span><a href="../../index.html#projects">All projects ↗</a></footer>
+</body>
+</html>

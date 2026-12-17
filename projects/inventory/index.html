@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Warehouse Inventory Database | Brandon Kidd</title>
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script src="../../assets/site.js" defer></script>
+  <script src="stock-data.js" defer></script>
+  <script src="inventory.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="brand" href="../../index.html"><span class="monogram" aria-hidden="true">BK</span> Brandon Kidd</a>
+    <nav aria-label="Main navigation"><a href="../../index.html#projects">All projects</a><a data-repo hidden>GitHub ↗</a></nav>
+  </header>
+  <main id="main" class="wrap project-page">
+    <header class="project-intro">
+      <p class="eyebrow">Database Administration · Applied portfolio project</p>
+      <h1>Warehouse Inventory Database</h1>
+      <p class="lead">A SQLite inventory ledger that turns receipts and shipments into stock balances and reorder alerts. I built it as a public application of the relational database concepts I practiced in coursework.</p>
+    </header>
+    <section class="panel">
+      <h2>Stock and reorder status</h2>
+      <p class="note">The table displays SQL query results generated from seeded sample data. It updates when you change the filters.</p>
+      <form id="inventory-controls" class="controls">
+        <label>Warehouse<select name="warehouse"><option value="">All warehouses</option></select></label>
+        <label>Stock status<select name="status"><option value="">All statuses</option><option value="reorder">Reorder needed</option><option value="ok">Above reorder point</option></select></label>
+      </form>
+      <div class="metrics" aria-live="polite">
+        <div class="metric"><strong id="stock-units">—</strong><span>Units on hand</span></div>
+        <div class="metric"><strong id="stock-positions">—</strong><span>Product and warehouse pairs</span></div>
+        <div class="metric"><strong id="stock-alerts">—</strong><span>Reorder alerts</span></div>
+      </div>
+      <div class="table-wrap"><table aria-label="Warehouse stock and reorder status">
+        <thead><tr><th scope="col">Warehouse</th><th scope="col">Product</th><th scope="col">SKU</th><th scope="col">On hand</th><th scope="col">Reorder at</th><th scope="col">Status</th></tr></thead>
+        <tbody id="stock-rows"></tbody>
+      </table></div>
+    </section>
+    <section class="panel method">
+      <h2>Database design</h2>
+      <p>Products and warehouses meet in a stocking policy that holds the reorder point for each pair. An append-only movement table stores signed quantity changes. SQL derives on-hand stock from the ledger and marks a reorder when stock reaches or falls below its threshold.</p>
+      <p>Foreign keys reject movement for an unconfigured product and warehouse pair. A trigger rejects shipments that would take stock below zero. A unique movement reference prevents an identical transaction from posting twice.</p>
+      <p><code>python inventory.py</code> initializes the schema, loads the sample transactions, and prints the reorder report.</p>
+      <div class="source-links"><a href="schema.sql">View schema and constraints</a><a href="queries.sql">View reporting query</a><a href="inventory.py">View Python runner</a></div>
+    </section>
+    <noscript><p class="panel">Enable JavaScript to use the demo. Project notes and source links are available above.</p></noscript>
+  </main>
+  <footer class="site-footer wrap"><span>Brandon Kidd</span><a href="../../index.html#projects">All projects ↗</a></footer>
+</body>
+</html>

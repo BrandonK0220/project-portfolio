@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Netflix Content Library Analysis | Brandon Kidd</title>
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script src="../../assets/site.js" defer></script>
+  <script src="catalog-data.js" defer></script>
+  <script src="dashboard.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="brand" href="../../index.html"><span class="monogram" aria-hidden="true">BK</span> Brandon Kidd</a>
+    <nav aria-label="Main navigation"><a href="../../index.html#projects">All projects</a><a data-repo hidden>GitHub ↗</a></nav>
+  </header>
+  <main id="main" class="wrap project-page">
+    <header class="project-intro">
+      <p class="eyebrow">CIS 351 · Business Data Analytics I</p>
+      <h1>Netflix Content Library Analysis</h1>
+      <p class="lead">Explore the public companion to my team’s Power BI project. This browser version uses the same kind of catalog metadata to answer questions about content additions, ratings, and production countries.</p>
+    </header>
+    <section class="panel" aria-labelledby="dashboard">
+      <h2 id="dashboard">Explore additions and catalog mix</h2>
+      <form class="controls" id="catalog-filters">
+        <label>Title type<select name="type"><option value="">All titles</option><option>Movie</option><option>TV Show</option></select></label>
+        <label>Added from<select name="from"><option value="">Any year</option></select></label>
+        <label>Added through<select name="to"><option value="">Any year</option></select></label>
+        <button type="reset" class="button">Reset filters</button>
+      </form>
+      <p class="error" id="catalog-error" role="status"></p>
+      <div class="metrics" aria-live="polite">
+        <div class="metric"><strong id="title-count">—</strong><span>Matching titles</span></div>
+        <div class="metric"><strong id="film-share">—</strong><span>Share of films</span></div>
+        <div class="metric"><strong id="title-age">—</strong><span>Mean years from release to addition</span></div>
+      </div>
+      <div class="panels">
+        <section><h3>Titles added by year</h3><ul class="bars" id="year-bars" aria-label="Titles added by year"></ul></section>
+        <section><h3>Top production countries</h3><ul class="bars" id="country-bars" aria-label="Top production countries"></ul>
+          <h3 style="margin-top:1.2rem">Top content ratings</h3><ul class="bars" id="rating-bars" aria-label="Top content ratings"></ul></section>
+      </div>
+    </section>
+    <section class="panel method">
+      <h2>How the model works</h2>
+      <p>The Python pipeline keeps one record per title, parses the year added, and deduplicates each title’s country and genre lists. The chart counts one title per linked country. Since a title can belong to multiple countries, those bars can overlap.</p>
+      <p>Year filters exclude undated titles. The age metric uses titles with an addition year on or after their release year. The 2021 snapshot includes a partial year, and the dataset does not track viewing, removals, or today’s catalog.</p>
+      <p class="note">The original dashboard and report were team coursework. This public Python and JavaScript implementation is a separate reconstruction using the CC0 Kaggle dataset.</p>
+      <div class="source-links"><a href="catalog-data.js" download>Download normalized data</a><a href="prepare_catalog.py">View Python pipeline</a><a href="https://www.kaggle.com/datasets/shivamb/netflix-shows">Public dataset and license</a></div>
+    </section>
+    <noscript><p class="panel">Enable JavaScript to use the demo. Project notes and source links are available above.</p></noscript>
+  </main>
+  <footer class="site-footer wrap"><span>Brandon Kidd</span><a href="../../index.html#projects">All projects ↗</a></footer>
+</body>
+</html>

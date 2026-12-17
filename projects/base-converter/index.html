@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Number Base Converter | Brandon Kidd</title>
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script src="../../assets/site.js" defer></script>
+  <script src="converter.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="brand" href="../../index.html"><span class="monogram" aria-hidden="true">BK</span> Brandon Kidd</a>
+    <nav aria-label="Main navigation"><a href="../../index.html#projects">All projects</a><a data-repo hidden>GitHub ↗</a></nav>
+  </header>
+  <main id="main" class="wrap project-page">
+    <header class="project-intro">
+      <p class="eyebrow">CIS 400 · Programming in Python II</p>
+      <h1>Number Base Converter</h1>
+      <p class="lead">A working version of my number-base converter project. Convert a signed whole number between any bases from 2 to 36 in the browser, or run the Python command-line version.</p>
+    </header>
+    <section class="panel">
+      <h2>Convert a number</h2>
+      <form id="base-form" class="controls">
+        <label class="grow">Whole number<input name="number" value="FF" maxlength="129" required spellcheck="false" aria-describedby="base-help"></label>
+        <label>From base<select name="from" required></select></label>
+        <label>To base<select name="to" required></select></label>
+        <button type="submit" class="button">Convert</button>
+      </form>
+      <p class="note" id="base-help">Use 0–9 and A–Z, with an optional leading sign. Maximum 128 digits.</p>
+      <p class="error" id="base-error" role="alert"></p>
+      <output class="output" id="base-result" aria-label="Conversion result" aria-live="polite"></output>
+    </section>
+    <section class="panel method">
+      <h2>Implementation</h2>
+      <p>The algorithm reads digits left to right, multiplying the accumulated value by the source base before adding each digit. It builds the target string by repeatedly dividing by the target base and reading the remainders in reverse order.</p>
+      <p>Python integers and JavaScript BigInt keep the conversion exact above the usual JavaScript number limit. The CLI rejects invalid digits and canonicalizes zero. The test suite exercises large values, signs, input errors, and round trips through all 35 supported bases.</p>
+      <p><code>python converter.py -- -101101 2 16</code> prints <code>-2D</code>.</p>
+      <div class="source-links"><a href="converter.py">View Python CLI</a><a href="test_converter.py">View Python tests</a><a href="converter.js">View browser code</a></div>
+    </section>
+    <noscript><p class="panel">Enable JavaScript to use the demo. Project notes and source links are available above.</p></noscript>
+  </main>
+  <footer class="site-footer wrap"><span>Brandon Kidd</span><a href="../../index.html#projects">All projects ↗</a></footer>
+</body>
+</html>

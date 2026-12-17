@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coca-Cola Strategy Case | Brandon Kidd</title>
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script src="../../assets/site.js" defer></script>
+  <script src="financials.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="brand" href="../../index.html"><span class="monogram" aria-hidden="true">BK</span> Brandon Kidd</a>
+    <nav aria-label="Main navigation"><a href="../../index.html#projects">All projects</a><a data-repo hidden>GitHub ↗</a></nav>
+  </header>
+  <main id="main" class="wrap project-page">
+    <header class="project-intro">
+      <p class="eyebrow">MGT 462 · Business Policies</p>
+      <h1>Coca-Cola Strategy Case</h1>
+      <p class="lead">A public companion to my Business Policies capstone. It uses Coca-Cola’s 2025 Form 10-K to distinguish revenue trends from changes in reported operating profitability.</p>
+    </header>
+    <section class="panel">
+      <h2>Operating performance from 2023 to 2025</h2>
+      <form class="controls"><label>Metric<select id="financial-metric"><option value="revenue">Net operating revenue</option><option value="income">Operating income</option><option value="margin">Operating margin</option></select></label></form>
+      <ul class="bars" id="financial-bars" aria-live="polite"></ul>
+      <div class="table-wrap" style="margin-top:1rem"><table>
+        <caption class="note">Reported results in US$ billions, with operating margins calculated from the reported figures.</caption>
+        <thead><tr><th scope="col">Fiscal year</th><th scope="col">Revenue</th><th scope="col">Operating income</th><th scope="col">Operating margin</th></tr></thead>
+        <tbody id="financial-table"></tbody>
+      </table></div>
+    </section>
+    <section class="panel method">
+      <h2>What changed</h2>
+      <p>Net operating revenue rose from $45.75 billion in 2023 to $47.94 billion in 2025. Reported operating margin fell from 24.7% in 2023 to 21.2% in 2024, then rose to 28.7% in 2025.</p>
+      <p>Other operating charges declined from $4.16 billion in 2024 to $1.26 billion in 2025. The 2024 total included a $3.11 billion fairlife contingent consideration remeasurement. The drop in charges helps explain the margin rebound and warrants a closer look before projecting that improvement forward.</p>
+      <div class="source-links"><a href="https://investors.coca-colacompany.com/filings-reports/all-sec-filings/content/0001628280-26-010047/ko-20251231.htm">2025 Form 10-K, Items 7 and 8</a><a href="financials.csv" download>Download the figures</a></div>
+    </section>
+    <div class="panels">
+      <section class="panel method"><h2>Strategy and risk</h2><p>The bottling system extends distribution through local partners. It also creates dependencies. One bottler accounted for 10% of 2025 net operating revenue. Currency movements and portfolio decisions also affected reported results.</p><p>The filing attributes about four percentage points of 2025 revenue growth to price and mix, with currency and business portfolio changes offsetting part of that gain. A useful review would pair price and mix with unit case volume by market.</p></section>
+      <section class="panel method"><h2>Decisions to evaluate</h2><p>Review revenue drivers separately by region so price increases, volumes, and exchange effects remain visible. For acquisitions, track the original investment case against a post-close scorecard that includes margins, volume, and return on invested capital.</p><p class="note">These are recommendations for the portfolio case. The margin shown is operating income divided by revenue. A comparable ROIC series would require an explicit invested-capital definition and adjustments.</p></section>
+    </div>
+    <noscript><p class="panel">Enable JavaScript to use the demo. Project notes and source links are available above.</p></noscript>
+  </main>
+  <footer class="site-footer wrap"><span>Brandon Kidd</span><a href="../../index.html#projects">All projects ↗</a></footer>
+</body>
+</html>
