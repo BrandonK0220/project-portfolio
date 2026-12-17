@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Brandon Kidd’s portfolio of analytics, software, and business strategy projects from Alabama State University coursework.">
-  <title>Brandon Kidd | Project Portfolio</title>
+  <meta name="description" content="Brandon Kidd, CIS graduate in Austin, Texas. Application support work samples in SQL troubleshooting, inventory workflows, data validation, and clear user communication.">
+  <title>Brandon Kidd | Application Support Portfolio</title>
   <link rel="stylesheet" href="assets/styles.css">
   <script src="assets/site.js" defer></script>
 </head>
@@ -12,74 +12,83 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header wrap">
     <a class="brand" href="index.html"><span class="monogram" aria-hidden="true">BK</span> Brandon Kidd</a>
-    <nav aria-label="Main navigation"><a href="#projects">Projects</a><a href="#about">About</a><a data-repo hidden>GitHub ↗</a></nav>
+    <nav aria-label="Main navigation"><a href="#projects">Projects</a><a href="#about">About</a><a href="assets/brandon-kidd-resume.pdf">Resume</a><a data-repo hidden>GitHub ↗</a></nav>
   </header>
   <main id="main" class="wrap">
-    <section class="hero">
+    <section class="hero hero-support" aria-labelledby="intro-heading">
       <div>
-        <p class="eyebrow">Alabama State University coursework</p>
-        <h1>Projects in data, software, and business strategy</h1>
-        <p class="lead">Explore a streaming catalog, try a number converter, inspect a SQL inventory model, and see how I approach business decisions.</p>
-        <a class="button" href="#projects">Explore the projects <span aria-hidden="true">↓</span></a>
+        <p class="eyebrow">Application support · SQL · Business systems</p>
+        <h1 id="intro-heading">Investigate the issue.<br>Explain the answer.</h1>
+        <p class="lead">I’m Brandon Kidd, a Computer Information Systems graduate in Austin, Texas. I bring university technical support experience, customer-facing Oracle CRM work, and hands-on SQL and Python projects.</p>
+        <p class="role-note">Seeking entry-level application support and business systems roles.</p>
+        <div class="hero-actions"><a class="button" href="projects/inventory/support-case.html">Read the support case <span aria-hidden="true">↗</span></a><a class="button button-outline" href="assets/brandon-kidd-resume.pdf">View resume <span class="file-type">PDF</span></a></div>
+        <div class="contact-links" aria-label="Contact Brandon"><a href="mailto:kiddbrandon04@yahoo.com">Email Brandon</a><a href="https://www.linkedin.com/in/kiddbrandon04/">LinkedIn ↗</a><a href="https://github.com/BrandonK0220/project-portfolio">GitHub ↗</a></div>
       </div>
-      <a class="feature" href="projects/netflix/index.html">
-        <p class="feature-label">Featured project · Data analytics</p>
-        <h2>Netflix Content<br>Library Analysis</h2>
-        <div class="mini-kpi"><strong>8,807</strong><span>titles in the source dataset</span></div>
-        <div class="hero-chart" aria-label="Catalog additions peaked in 2019. The dataset covers only part of 2021." role="img">
-          <span style="--height:4.1%"></span><span style="--height:21.3%"></span><span style="--height:58.9%"></span><span style="--height:81.8%"></span><span style="--height:100%"></span><span style="--height:93.2%"></span><span style="--height:74.3%"></span>
-        </div>
-        <div class="mini-axis"><span>2015</span><span>2021</span></div>
-        <div class="feature-link">Open dashboard <span aria-hidden="true">↗</span></div>
+      <a class="feature support-feature" href="projects/inventory/support-case.html">
+        <p class="feature-label">Featured work · Warehouse Inventory Database</p>
+        <h2>A receipt retries.<br>Should stock change?</h2>
+        <p class="feature-summary">Investigate a duplicate receipt, trace the SQL ledger, and explain a safe resolution to the user.</p>
+        <ol class="feature-steps"><li><span>01</span> Reproduce the reported error</li><li><span>02</span> Check the transaction and balance</li><li><span>03</span> Verify and communicate the result</li></ol>
+        <p class="lab-label">Simulated support case · Fictional sample data</p>
+        <div class="feature-link">Follow the investigation <span aria-hidden="true">↗</span></div>
       </a>
     </section>
 
+    <section class="section" aria-labelledby="support-heading">
+      <div class="section-head"><h2 id="support-heading">How I approach support</h2><p>Evidence, validation, and a clear next step</p></div>
+      <div class="support-grid">
+        <article><h3>Investigate with SQL</h3><p>Trace a reported issue to its source record, reconcile the expected balance, and check the rule behind an error.</p><a href="projects/inventory/support-case.html#investigation">See the investigation ↗</a></article>
+        <article><h3>Protect data quality</h3><p>Use constraints, input validation and regression tests to catch duplicate transactions, invalid values and incorrect changes.</p><a href="projects/inventory/index.html">Explore the inventory model ↗</a></article>
+        <article><h3>Make the answer useful</h3><p>Document the reproduction, explain the finding in plain language, and identify what to include when escalating an issue.</p><a href="projects/inventory/support-case.html#user-response">Read the sample response ↗</a></article>
+      </div>
+    </section>
+
     <section id="projects" class="section" aria-labelledby="project-heading">
-      <div class="section-head"><h2 id="project-heading">Selected projects</h2><p>Live demos and documented source code</p></div>
+      <div class="section-head"><h2 id="project-heading">Selected work</h2><p>Working demos, readable source, and documented reasoning</p></div>
       <div class="project-grid">
         <article class="project-card">
-          <p class="eyebrow">CIS 351  ·  Business Data Analytics I</p>
-          <h3>Netflix Content Library Analysis</h3>
-          <p>Filter a real catalog and see how additions, audience ratings, and production countries vary across titles.</p>
-          <div class="tags"><span>Python</span><span>JavaScript</span><span>Data modeling</span></div>
-          <a href="projects/netflix/index.html">Explore the dashboard <span aria-hidden="true">↗</span></a>
+          <p class="eyebrow">SQL · Inventory workflows</p><h3>Warehouse Inventory Database</h3>
+          <p>Trace receipts and shipments to stock balances. Inspect the constraints that prevent duplicate postings and negative inventory.</p>
+          <div class="tags"><span>SQL</span><span>SQLite</span><span>Data integrity</span></div><a href="projects/inventory/index.html">Inspect the inventory model <span aria-hidden="true">↗</span></a>
         </article>
         <article class="project-card">
-          <p class="eyebrow">CIS 400  ·  Programming in Python II</p>
-          <h3>Number Base Converter</h3>
-          <p>Convert signed integers between any bases from 2 to 36 with a Python CLI and a browser demo.</p>
-          <div class="tags"><span>Python</span><span>JavaScript</span><span>Input validation</span></div>
-          <a href="projects/base-converter/index.html">Run the converter <span aria-hidden="true">↗</span></a>
+          <p class="eyebrow">Application support lab</p><h3>Duplicate Receipt Investigation</h3>
+          <p>Follow a simulated ticket from reproduction and SQL checks to verification, a user response and an escalation handoff.</p>
+          <div class="tags"><span>Troubleshooting</span><span>SQL</span><span>Documentation</span></div><a href="projects/inventory/support-case.html">Read the support case <span aria-hidden="true">↗</span></a>
         </article>
         <article class="project-card">
-          <p class="eyebrow">Database Administration</p>
-          <h3>Warehouse Inventory Database</h3>
-          <p>Follow a movement ledger from receipts and shipments to stock balances and reorder alerts.</p>
-          <div class="tags"><span>SQL</span><span>SQLite</span><span>Python</span></div>
-          <a href="projects/inventory/index.html">Inspect the inventory model <span aria-hidden="true">↗</span></a>
+          <p class="eyebrow">Data analytics · CIS 351</p><h3>Netflix Content Library Analysis</h3>
+          <p>Explore a catalog with documented transformation rules, interactive filters and explicit limits on what the data can tell us.</p>
+          <div class="tags"><span>Python</span><span>JavaScript</span><span>Data validation</span></div><a href="projects/netflix/index.html">Explore the dashboard <span aria-hidden="true">↗</span></a>
         </article>
         <article class="project-card">
-          <p class="eyebrow">MGT 462  ·  Business Policies</p>
-          <h3>Coca-Cola Strategy Case</h3>
-          <p>Read the capstone’s public companion and explore the operating results behind its strategic questions.</p>
-          <div class="tags"><span>Financial analysis</span><span>Strategy</span><span>SEC filings</span></div>
-          <a href="projects/coca-cola/index.html">Read the strategy case <span aria-hidden="true">↗</span></a>
+          <p class="eyebrow">Input validation · CIS 400</p><h3>Number Base Converter</h3>
+          <p>Convert signed integers across bases 2–36. Explore validation errors, exact large-number handling and automated Python tests.</p>
+          <div class="tags"><span>Python</span><span>JavaScript</span><span>Testing</span></div><a href="projects/base-converter/index.html">Run the converter <span aria-hidden="true">↗</span></a>
         </article>
         <article class="project-card">
-          <p class="eyebrow">CIS 461  ·  Advanced Database Systems</p>
-          <h3>Analytics Platform Decision Tool</h3>
-          <p>Adjust a team’s priorities and compare Alteryx, Power BI, and Tableau with a transparent scorecard.</p>
-          <div class="tags"><span>Business intelligence</span><span>JavaScript</span><span>Decision analysis</span></div>
-          <a href="projects/analytics-platforms/index.html">Compare the platforms <span aria-hidden="true">↗</span></a>
+          <p class="eyebrow">Business requirements · CIS 461</p><h3>Analytics Platform Decision Tool</h3>
+          <p>Translate a team’s priorities into a transparent comparison of Alteryx, Power BI and Tableau, with assumptions made visible.</p>
+          <div class="tags"><span>Requirements</span><span>Business intelligence</span><span>Decision analysis</span></div><a href="projects/analytics-platforms/index.html">Compare the platforms <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="project-card">
+          <p class="eyebrow">Business analysis · MGT 462</p><h3>Coca-Cola Strategy Case</h3>
+          <p>Use public filings to distinguish reported profitability changes from revenue trends and explain the business implications.</p>
+          <div class="tags"><span>Financial analysis</span><span>Strategy</span><span>Source evaluation</span></div><a href="projects/coca-cola/index.html">Read the strategy case <span aria-hidden="true">↗</span></a>
         </article>
       </div>
     </section>
 
     <section id="about" class="section about" aria-labelledby="about-heading">
-      <h2 id="about-heading">About the work</h2>
-      <p>I’m Brandon Kidd. These projects grew out of my coursework at Alabama State University. The public versions include original implementations, runnable examples, or case studies based on public sources. The Netflix page credits the team project that inspired it, and each page explains what was built for this portfolio.</p>
+      <h2 id="about-heading">Technical curiosity.<br>A service mindset.</h2>
+      <div>
+        <p>I earned my B.S. in Computer Information Systems from Alabama State University in May 2026. As a university computer lab assistant, I helped students and faculty troubleshoot systems and software. My current Oracle SDR work involves researching business needs, maintaining CRM records and documenting interactions.</p>
+        <p>I’m interested in supporting software that helps people manage purchasing, inventory and everyday business operations. My coursework and portfolio cover SQL, Python, data modeling, analytics and systems analysis. I also hold the Oracle Cloud Infrastructure 2025 Foundations Associate certification.</p>
+        <p>These work samples grew out of university coursework. The public versions include original implementations, runnable examples and case studies using fictional or public data. The Netflix project credits its team origins; each project explains its scope and limitations.</p>
+        <div class="source-links"><a href="assets/brandon-kidd-resume.pdf">Read my resume (PDF)</a><a href="mailto:kiddbrandon04@yahoo.com">Get in touch</a></div>
+      </div>
     </section>
   </main>
-  <footer class="site-footer wrap"><span>Brandon Kidd</span><a href="#main">Back to top ↑</a></footer>
+  <footer class="site-footer wrap"><span>Brandon Kidd · Austin, Texas</span><a href="#main">Back to top ↑</a></footer>
 </body>
 </html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A reproducible application-support lab: investigate a duplicate inventory receipt with SQL, protect the ledger, verify the result, and explain it to a user.">
+  <title>Duplicate Receipt Support Case | Brandon Kidd</title>
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script src="../../assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="brand" href="../../index.html"><span class="monogram" aria-hidden="true">BK</span> Brandon Kidd</a>
+    <nav aria-label="Main navigation"><a href="index.html">Inventory demo</a><a href="../../index.html#projects">All projects</a><a data-repo hidden>GitHub ↗</a></nav>
+  </header>
+  <main id="main" class="wrap project-page">
+    <header class="project-intro">
+      <p class="eyebrow">Application support · Reproducible troubleshooting lab</p>
+      <h1>A receipt retry fails.<br>Is the stock wrong?</h1>
+      <p class="lead">Follow a support question from reproduction and SQL investigation to a verified outcome, a user response, and an engineering handoff.</p>
+      <p class="callout"><strong>Fictional case AS-001.</strong> This controlled lab uses the inventory project's sample data. It is not a customer incident or an integration with an ERP or support platform. The reproduction runs entirely in memory.</p>
+      <div class="metrics" aria-label="Verified lab outcome">
+        <div class="metric"><strong>1</strong><span>Original receipt retained</span></div>
+        <div class="metric"><strong>100</strong><span>Verified units on hand</span></div>
+        <div class="metric"><strong>0</strong><span>Ledger changes after retry</span></div>
+      </div>
+      <div class="source-links"><a href="reproduce_support_case.py">View the runnable reproduction</a><a href="#verification">See the verification</a><a href="#user-response">Read the user response</a></div>
+    </header>
+
+    <section class="panel method" aria-labelledby="triage-heading">
+      <p class="eyebrow">01 · Understand the report</p>
+      <h2 id="triage-heading">Separate the error from the business question</h2>
+      <blockquote class="callout">“I retried receipt R01 for 160 shipping boxes. It says the reference is already posted, but Montgomery only shows 100 boxes. Did the receipt fail?”</blockquote>
+      <p><strong>Scope:</strong> receipt R01, warehouse MGM (Montgomery), product BX-100 (Shipping box), quantity +160. The lab provides the original receipt and a later shipment in its seeded ledger.</p>
+      <p><strong>First checks:</strong> capture the exact error, reference, warehouse, SKU, quantity, and whether this is a retry. In a real support request, also request the timestamp with timezone, import/job ID and any source acknowledgement before proposing a cause outside the database.</p>
+      <p><strong>Working hypotheses:</strong> the original receipt is already recorded; a later movement explains the balance; or the retry reused a reference for a different transaction. Check those possibilities before attempting another write.</p>
+    </section>
+
+    <section class="panel method" aria-labelledby="reproduce-heading">
+      <p class="eyebrow">02 · Reproduce safely</p>
+      <h2 id="reproduce-heading">Retry the exact seeded receipt in memory</h2>
+      <p>The Python reproduction loads <a href="schema.sql">schema.sql</a> and <a href="seed.sql">seed.sql</a> into a disposable SQLite database. It retries the same reference and payload, expects the database guard to reject it, and compares every ledger row before and after.</p>
+      <pre class="code-block"><code>python projects/inventory/reproduce_support_case.py</code></pre>
+      <p class="note">Run from the repository root with Python 3.10 or newer. No packages, network access, credentials or persistent database are needed.</p>
+      <pre class="code-block"><code>INSERT INTO movement (reference, warehouse_code, sku, quantity)
+VALUES ('R01', 'MGM', 'BX-100', 160);
+
+-- Expected: Movement reference already posted</code></pre>
+    </section>
+
+    <section id="investigation" class="panel method case-step" aria-labelledby="investigation-heading">
+      <p class="eyebrow">03 · Investigate with read-only SQL</p>
+      <h2 id="investigation-heading">Confirm the receipt, then reconcile the ledger</h2>
+      <p>Looking up the reference establishes whether the original transaction exists. Checking every movement for the same product and warehouse explains the current quantity.</p>
+      <pre class="code-block"><code>SELECT reference, warehouse_code, sku, quantity
+FROM movement
+WHERE reference = 'R01';
+
+SELECT reference, quantity
+FROM movement
+WHERE warehouse_code = 'MGM' AND sku = 'BX-100'
+ORDER BY reference;
+
+SELECT COUNT(*) AS movements, SUM(quantity) AS on_hand
+FROM movement
+WHERE warehouse_code = 'MGM' AND sku = 'BX-100';</code></pre>
+      <div class="table-wrap">
+        <table>
+          <caption>Actual seeded movements for Montgomery shipping boxes</caption>
+          <thead><tr><th scope="col">Reference</th><th scope="col">Movement</th><th scope="col">Quantity</th></tr></thead>
+          <tbody><tr><th scope="row">R01</th><td>Receipt</td><td>+160</td></tr><tr><th scope="row">S01</th><td>Shipment</td><td>−60</td></tr></tbody>
+          <tfoot><tr><th scope="row" colspan="2">Derived on-hand balance</th><td>100</td></tr></tfoot>
+        </table>
+      </div>
+      <p><strong>Finding:</strong> R01 is present with the exact same warehouse, SKU and quantity as the attempted retry. The later shipment accounts for the 60-unit difference. The failed retry did not mean the original receipt was missing.</p>
+    </section>
+
+    <section class="panel method" aria-labelledby="resolution-heading">
+      <p class="eyebrow">04 · Resolve without corrupting the record</p>
+      <h2 id="resolution-heading">Keep the valid receipt and prevent a second posting</h2>
+      <p><strong>Verified cause in this lab:</strong> the input attempts to insert an already-posted movement reference. The <code>movement_reference_once</code> trigger rejects that repeat. A recorded shipment, not a lost receipt, explains the stock balance.</p>
+      <p><strong>Safe action:</strong> retain the original receipt and shipment. Do not delete or edit the posted ledger, bypass the trigger, or create a new reference merely to force the retry through. No corrective database write is needed for this matching duplicate.</p>
+      <p><strong>Boundary:</strong> the lab does not establish why an upstream system retried. A lost acknowledgement or retry-policy issue would remain a hypothesis until its logs are reviewed. Reference uniqueness also cannot detect the same physical receipt submitted under a different reference.</p>
+      <p>If the existing and incoming payloads differ, or source quantities cannot be reconciled, preserve both versions and escalate for review rather than treating the error as an already-completed success.</p>
+    </section>
+
+    <section id="verification" class="panel method" aria-labelledby="verification-heading">
+      <p class="eyebrow">05 · Verify the outcome</p>
+      <h2 id="verification-heading">Prove the retry changed nothing</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>Assertions performed by the reproduction script</caption>
+          <thead><tr><th scope="col">Check</th><th scope="col">Expected result</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Existing reference and payload</th><td>R01 / MGM / BX-100 / +160 match exactly</td></tr>
+            <tr><th scope="row">Duplicate attempt</th><td>Rejected with “Movement reference already posted”</td></tr>
+            <tr><th scope="row">All seeded movements</th><td>22 rows, identical before and after the attempt</td></tr>
+            <tr><th scope="row">Product / warehouse ledger</th><td>2 movements; 160 − 60 = 100 units</td></tr>
+            <tr><th scope="row">Reorder state</th><td>100 units at a threshold of 100; “Reorder” is expected</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>In the <a href="index.html">inventory demo</a>, select Montgomery and inspect Shipping box (BX-100) to compare the report with these results. The browser displays an exported sample snapshot; the Python reproduction performs the actual database checks.</p>
+      <div class="source-links"><a href="reproduce_support_case.py">Reproduction and assertions</a><a href="test_inventory.py">Existing ledger regression tests</a><a href="queries.sql">Reporting SQL</a></div>
+    </section>
+
+    <section id="user-response" class="panel method" aria-labelledby="communication-heading">
+      <p class="eyebrow">06 · Communicate clearly</p>
+      <h2 id="communication-heading">Sample response to the user</h2>
+      <blockquote class="callout">I checked receipt R01 for shipping boxes at Montgomery. The original receipt for 160 units is already recorded, and shipment S01 used 60 units, leaving 100 on hand. The retry was blocked to prevent the receipt from being counted twice; the ledger stayed unchanged. The reorder flag is expected because 100 is the configured threshold. Please do not create a replacement reference for this receipt. If your source system still shows it as unposted, share the job ID, timestamp and acknowledgement so we can investigate that status mismatch.</blockquote>
+      <h3>Engineering handoff if the source status remains unresolved</h3>
+      <p><strong>Attach:</strong> the reference and incoming payload, existing row, exact rejection text, ordered movement evidence, before/after verification, affected job ID and timestamps, and relevant acknowledgement/retry logs. Keep customer-sensitive information out of public examples.</p>
+      <p><strong>Request:</strong> investigate acknowledgement and retry handling for an identical already-posted receipt. Confirm how conflicting payloads are held for review. Do not request a database-constraint bypass.</p>
+      <p class="note">This lab demonstrates SQL investigation, data reconciliation, safe escalation and user-facing documentation. It does not claim production support experience or an implemented upstream retry service.</p>
+    </section>
+  </main>
+  <footer class="site-footer wrap"><span>Brandon Kidd</span><a href="index.html">Back to inventory ↗</a></footer>
+</body>
+</html>

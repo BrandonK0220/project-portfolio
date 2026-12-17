@@ -20,6 +20,7 @@
       <p class="eyebrow">Database Administration · Applied portfolio project</p>
       <h1>Warehouse Inventory Database</h1>
       <p class="lead">A SQLite inventory ledger that turns receipts and shipments into stock balances and reorder alerts. I built it as a public application of the relational database concepts I practiced in coursework.</p>
+      <div class="source-links"><a href="support-case.html">Read the duplicate receipt support case ↗</a><a href="../../assets/brandon-kidd-resume.pdf">View resume (PDF)</a></div>
     </header>
     <section class="panel">
       <h2>Stock and reorder status</h2>
@@ -43,7 +44,7 @@
       <p>Products and warehouses meet in a stocking policy that holds the reorder point for each pair. An append-only movement table stores signed quantity changes. SQL derives on-hand stock from the ledger and marks a reorder when stock reaches or falls below its threshold.</p>
       <p>Foreign keys reject movement for an unconfigured product and warehouse pair. A trigger rejects shipments that would take stock below zero. A unique movement reference prevents an identical transaction from posting twice.</p>
       <p><code>python inventory.py</code> initializes the schema, loads the sample transactions, and prints the reorder report.</p>
-      <div class="source-links"><a href="schema.sql">View schema and constraints</a><a href="queries.sql">View reporting query</a><a href="inventory.py">View Python runner</a></div>
+      <div class="source-links"><a href="schema.sql">View schema and constraints</a><a href="queries.sql">View reporting query</a><a href="inventory.py">View Python runner</a><a href="test_inventory.py">View regression tests</a><a href="support-case.html">Follow the troubleshooting case</a></div>
     </section>
     <noscript><p class="panel">Enable JavaScript to use the demo. Project notes and source links are available above.</p></noscript>
   </main>
