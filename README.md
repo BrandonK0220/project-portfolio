@@ -1,12 +1,14 @@
-# Brandon Kidd | Application Support Portfolio
+# Brandon Kidd | Entry-Level Technical Support Portfolio
 
-Public work samples focused on entry-level application support and business systems roles: SQL investigation, data quality, reproducible troubleshooting, and clear user communication. Five projects are based on Alabama State University coursework; a fictional support case extends the inventory project into a reproducible troubleshooting lab.
+I’m a May 2026 Computer Information Systems graduate from Alabama State University, based in Austin, Texas. My background is mainly in customer service, with university computer lab experience and recent roles in sales at Enterprise Mobility and tech sales at Oracle. I’m seeking an entry-level application support or business systems role where I can help users, learn from experienced teammates and gain hands-on technical experience.
+
+This portfolio reflects my current technical foundation and what I’m learning. Five projects draw on university coursework. A guided, AI-assisted support exercise extends the inventory project with fictional data to study SQL investigation, verification and clear customer communication. The projects are learning examples and do not represent professional product-support or live ERP integration experience.
 
 **[Live portfolio](https://brandonk0220.github.io/project-portfolio/)** · **[Resume](assets/brandon-kidd-resume.pdf)** · **[Email](mailto:kiddbrandon04@yahoo.com)** · **[LinkedIn](https://www.linkedin.com/in/kiddbrandon04/)**
 
-## Start with the application support lab
+## Explore the learning projects
 
-The [Warehouse Inventory Database](projects/inventory/) models receipts, shipments, stock balances and reorder alerts. The [Duplicate Receipt Support Case](projects/inventory/support-case.html) follows a fictional report through reproduction, read-only SQL investigation, safe resolution, before/after verification, a user response, and an engineering handoff.
+The [Warehouse Inventory Database](projects/inventory/) is a coursework-based learning project that models receipts, shipments, stock balances and reorder alerts. The [Duplicate Receipt Support Exercise](projects/inventory/support-case.html) is guided practice following a fictional report through SQL checks, verification, a sample user response and an engineering handoff.
 
 The lab retries seeded receipt `R01`, confirms it was already posted, and reconciles receipt `+160` with shipment `-60` to explain the `100` units remaining. Its standalone reproduction checks that all ledger rows remain unchanged. It uses an in-memory SQLite database, with no network or persistent database writes. This is a portfolio exercise, not a production customer incident or an implemented ERP integration.
 
@@ -15,7 +17,7 @@ The site can be opened directly from `index.html` or hosted with GitHub Pages. B
 | Project | Coursework | What you can run or inspect |
 | --- | --- | --- |
 | [Warehouse Inventory Database](projects/inventory/) | Database Administration | SQLite schema, transaction safeguards, reorder query, filterable snapshot, and regression tests |
-| [Duplicate Receipt Support Case](projects/inventory/support-case.html) | Application support lab built on the inventory project | SQL investigation, in-memory reproduction, verification, sample user response and escalation packet |
+| [Duplicate Receipt Support Exercise](projects/inventory/support-case.html) | Guided, AI-assisted practice extending the inventory project | SQL investigation, in-memory reproduction, verification, sample user response and escalation notes |
 | [Netflix Content Library Analysis](projects/netflix/) | CIS 351, Business Data Analytics I | Later Python and JavaScript rebuild with an interactive dashboard and reproducible dataset |
 | [Number Base Converter](projects/base-converter/) | CIS 400, Programming in Python II | Python CLI, browser demo, and tests for exact conversion across bases 2–36 |
 | [Coca-Cola Strategy Case](projects/coca-cola/) | MGT 462, Business Policies | Public filing analysis, source figures, metric explorer, and recommendations |

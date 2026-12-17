@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A reproducible application-support lab: investigate a duplicate inventory receipt with SQL, protect the ledger, verify the result, and explain it to a user.">
+  <meta name="description" content="A guided application-support learning exercise using fictional inventory data to study SQL checks, verification and clear customer communication.">
   <title>Duplicate Receipt Support Case | Brandon Kidd</title>
   <link rel="stylesheet" href="../../assets/styles.css">
   <script src="../../assets/site.js" defer></script>
@@ -16,11 +16,11 @@
   </header>
   <main id="main" class="wrap project-page">
     <header class="project-intro">
-      <p class="eyebrow">Application support · Reproducible troubleshooting lab</p>
+      <p class="eyebrow">Guided practice · Application support learning lab</p>
       <h1>A receipt retry fails.<br>Is the stock wrong?</h1>
-      <p class="lead">Follow a support question from reproduction and SQL investigation to a verified outcome, a user response, and an engineering handoff.</p>
-      <p class="callout"><strong>Fictional case AS-001.</strong> This controlled lab uses the inventory project's sample data. It is not a customer incident or an integration with an ERP or support platform. The reproduction runs entirely in memory.</p>
-      <div class="metrics" aria-label="Verified lab outcome">
+      <p class="lead">A guided learning exercise for studying how to investigate a support question with SQL, verify the result and explain it to a user.</p>
+      <p class="callout"><strong>Guided, AI-assisted exercise AS-001.</strong> This portfolio extension uses fictional inventory data to practice SQL checks and support communication. It is a learning exercise, not a customer incident or a live ERP integration. The reproduction runs entirely in memory.</p>
+      <div class="metrics" aria-label="Sample outcome reproduced by the lab script">
         <div class="metric"><strong>1</strong><span>Original receipt retained</span></div>
         <div class="metric"><strong>100</strong><span>Verified units on hand</span></div>
         <div class="metric"><strong>0</strong><span>Ledger changes after retry</span></div>
@@ -112,7 +112,7 @@ WHERE warehouse_code = 'MGM' AND sku = 'BX-100';</code></pre>
       <h3>Engineering handoff if the source status remains unresolved</h3>
       <p><strong>Attach:</strong> the reference and incoming payload, existing row, exact rejection text, ordered movement evidence, before/after verification, affected job ID and timestamps, and relevant acknowledgement/retry logs. Keep customer-sensitive information out of public examples.</p>
       <p><strong>Request:</strong> investigate acknowledgement and retry handling for an identical already-posted receipt. Confirm how conflicting payloads are held for review. Do not request a database-constraint bypass.</p>
-      <p class="note">This lab demonstrates SQL investigation, data reconciliation, safe escalation and user-facing documentation. It does not claim production support experience or an implemented upstream retry service.</p>
+      <p class="note">I’m using this guided exercise to learn about SQL investigation, data reconciliation and clear support documentation. Its examples are a starting point for further hands-on practice and feedback, and do not represent production support experience.</p>
     </section>
   </main>
   <footer class="site-footer wrap"><span>Brandon Kidd</span><a href="index.html">Back to inventory ↗</a></footer>
